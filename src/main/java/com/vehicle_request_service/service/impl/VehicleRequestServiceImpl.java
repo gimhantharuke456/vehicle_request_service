@@ -125,6 +125,14 @@ public class VehicleRequestServiceImpl implements VehicleRequestService {
                 .collect(Collectors.toList());
     }
 
+    @Override
+    @Transactional
+    public void deleteRequest(Long id) {
+        VehicleRequest vehicleRequest = vehicleRequestRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Vehicle request not found with id: " + id));
+        vehicleRequestRepository.delete(vehicleRequest);
+    }
+
     private VehicleRequestResponse mapToResponse(VehicleRequest vehicleRequest) {
         VehicleRequestResponse response = new VehicleRequestResponse();
         response.setId(vehicleRequest.getId());

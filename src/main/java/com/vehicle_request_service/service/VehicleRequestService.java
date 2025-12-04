@@ -18,4 +18,6 @@ public interface VehicleRequestService {
     List<VehicleRequestResponse> getRequestsByCompanyId(Long companyId);
 
     List<VehicleRequestResponse> getRequestsByContactEmail(String contactEmail);
+
+    void deleteRequest(Long id);
 }
